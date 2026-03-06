@@ -1,4 +1,4 @@
-class Parser
+class ItemParser
   LINE_PATTERN = /^(\d+) (imported +)?(.+?) at (\d+\.\d{2})$/
 
   def parse_all(lines)

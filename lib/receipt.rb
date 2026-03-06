@@ -1,15 +1,17 @@
+require_relative 'item'
+
 class Receipt
   attr_reader :items
 
-  def initialize(lines, parser)
-    @items = parser.parse_all(lines)
+  def initialize(lines, item_parser)
+    @items = item_parser.parse_all(lines).map { |attrs| Item.new(*attrs) }
 
     if $verbose
-      @items.each do |quantity, imported, product_name, price|
-        puts "quantity:     #{quantity}"
-        puts "imported:     #{imported}"
-        puts "product_name: #{product_name}"
-        puts "price:        #{price}"
+      @items.each do |item|
+        puts "quantity:     #{item.quantity}"
+        puts "imported:     #{item.imported}"
+        puts "product_name: #{item.product_name}"
+        puts "price:        #{item.unit_price}"
         puts
       end
     end
@@ -18,10 +20,10 @@ class Receipt
   def display
     total = 0
 
-    @items.each do |quantity, _imported, product_name, price|
-      line_total = (quantity * price).round(2)
+    @items.each do |item|
+      line_total = (item.quantity * item.unit_price).round(2)
       total += line_total
-      puts "#{quantity} #{product_name}: #{'%.2f' % line_total}"
+      puts "#{item.quantity} #{item.product_name}: #{'%.2f' % line_total}"
     end
 
     puts "Sales Taxes: 0.00"

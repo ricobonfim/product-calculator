@@ -1,7 +1,7 @@
-require_relative '../lib/parser'
+require_relative '../lib/item_parser'
 
-RSpec.describe Parser do
-  subject(:parser) { Parser.new }
+RSpec.describe ItemParser do
+  subject(:parser) { ItemParser.new }
 
   describe '#parse_line' do
     context 'with a basic domestic item' do

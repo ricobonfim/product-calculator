@@ -1,4 +1,4 @@
-require_relative 'lib/parser'
+require_relative 'lib/item_parser'
 require_relative 'lib/receipt'
 
 class SalesTaxCalculator
@@ -17,7 +17,7 @@ class SalesTaxCalculator
 
   def run
     lines = File.readlines(@file_path)
-    Receipt.new(lines, Parser.new).display
+    Receipt.new(lines, ItemParser.new).display
   end
 end
 
