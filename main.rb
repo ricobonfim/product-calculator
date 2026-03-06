@@ -9,6 +9,8 @@ class SalesTaxCalculator
     @file_path = args[i + 1]
     abort USAGE_INSTRUCTIONS unless @file_path
     abort "File not found: #{@file_path}" unless File.exist?(@file_path)
+
+    @verbose = args.include?("-v")
   end
 
   def run
@@ -16,6 +18,8 @@ class SalesTaxCalculator
     File.foreach(@file_path) do |line|
       match = line.match(LINE_PATTERN)
       next unless match
+
+      next unless @verbose
 
       quantity, imported, product_name, price = match.captures
 
