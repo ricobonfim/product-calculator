@@ -21,9 +21,8 @@ class Receipt
     total = 0
 
     @items.each do |item|
-      line_total = (item.quantity * item.unit_price).round(2)
-      total += line_total
-      puts "#{item.quantity} #{item.product_name}: #{'%.2f' % line_total}"
+      total += item.total_price
+      puts "#{item.quantity} #{item.product_name}: #{'%.2f' % item.total_price}"
     end
 
     puts "Sales Taxes: 0.00"

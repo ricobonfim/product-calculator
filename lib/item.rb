@@ -7,4 +7,8 @@ class Item
     @product_name = product_name
     @unit_price   = unit_price
   end
+
+  def total_price
+    (quantity * unit_price).round(2)
+  end
 end
