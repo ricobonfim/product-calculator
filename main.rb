@@ -17,7 +17,7 @@ class SalesTaxCalculator
 
   def run
     lines = File.readlines(@file_path)
-    Receipt.new(lines, Parser.new)
+    Receipt.new(lines, Parser.new).display
   end
 end
 
