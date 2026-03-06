@@ -1,18 +1,16 @@
 class Parser
   LINE_PATTERN = /^(\d+) (imported +)?(.+?) at (\d+\.\d{2})$/
 
-  def self.parse_line(line)
+  def parse_all(lines)
+    lines.filter_map { |line| parse_line(line) }
+  end
+
+  def parse_line(line)
     match = line.match(LINE_PATTERN)
     return nil unless match
 
     quantity, imported, product_name, price = match.captures
 
-    if $verbose
-      puts "quantity:     #{quantity}"
-      puts "imported:     #{!imported.nil?}"
-      puts "product_name: #{product_name}"
-      puts "price:        #{price}"
-      puts
-    end
+    [quantity.to_i, !imported.nil?, product_name, price.to_f]
   end
 end

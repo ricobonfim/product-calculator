@@ -1,4 +1,5 @@
 require_relative 'lib/parser'
+require_relative 'lib/receipt'
 
 class SalesTaxCalculator
   USAGE_INSTRUCTIONS = "Usage: ruby main.rb -i <file>"
@@ -15,9 +16,8 @@ class SalesTaxCalculator
   end
 
   def run
-    puts File.read(@file_path)
-    puts
-    File.foreach(@file_path) { |line| Parser.parse_line(line) }
+    lines = File.readlines(@file_path)
+    Receipt.new(lines, Parser.new)
   end
 end
 
