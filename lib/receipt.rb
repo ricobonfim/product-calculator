@@ -28,6 +28,6 @@ class Receipt
     end
 
     puts "Sales Taxes: #{'%.2f' % total_tax}"
-    puts "Total: #{'%.2f' % (total + total_tax)}"
+    puts "Total: #{'%.2f' % total}"
   end
 end
