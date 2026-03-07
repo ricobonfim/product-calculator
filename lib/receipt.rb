@@ -6,16 +6,6 @@ class Receipt
   def initialize(lines, item_parser, tax_calculator)
     @items = item_parser.parse_all(lines).map { |attrs| Item.new(*attrs) }
     @tax_calculator = tax_calculator
-
-    if $verbose
-      @items.each do |item|
-        puts "quantity:     #{item.quantity}"
-        puts "imported:     #{item.imported}"
-        puts "product_name: #{item.product_name}"
-        puts "price:        #{item.unit_price}"
-        puts
-      end
-    end
   end
 
   def display

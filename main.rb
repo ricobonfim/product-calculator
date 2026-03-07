@@ -12,8 +12,6 @@ class CLI
     @file_path = args[i + 1]
     abort USAGE_INSTRUCTIONS unless @file_path
     abort "File not found: #{@file_path}" unless File.exist?(@file_path)
-
-    $verbose = args.include?("-v")
   end
 
   def run
