@@ -5,6 +5,8 @@ class ItemParser
     lines.filter_map { |line| parse_line(line) }
   end
 
+  private
+
   def parse_line(line)
     match = line.match(LINE_PATTERN)
     return nil unless match
