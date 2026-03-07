@@ -8,6 +8,13 @@ class Item
     @unit_price   = unit_price
   end
 
+  IMPORT_TAX_RATE = 0.05
+
+  def tax
+    return 0.0 unless imported
+    (total_price * IMPORT_TAX_RATE).round(2)
+  end
+
   def total_price
     (quantity * unit_price).round(2)
   end

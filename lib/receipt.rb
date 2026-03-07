@@ -19,13 +19,15 @@ class Receipt
 
   def display
     total = 0
+    total_tax = 0
 
     @items.each do |item|
       total += item.total_price
-      puts "#{item.quantity} #{item.product_name}: #{'%.2f' % item.total_price}"
+      total_tax += item.tax
+      puts "#{item.quantity} #{item.imported ? 'imported ' : ''}#{item.product_name}: #{'%.2f' % item.total_price}"
     end
 
-    puts "Sales Taxes: 0.00"
-    puts "Total: #{'%.2f' % total}"
+    puts "Sales Taxes: #{'%.2f' % total_tax}"
+    puts "Total: #{'%.2f' % (total + total_tax)}"
   end
 end
