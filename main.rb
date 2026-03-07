@@ -1,7 +1,7 @@
 require_relative 'lib/item_parser'
 require_relative 'lib/receipt'
 
-class SalesTaxCalculator
+class CLI
   USAGE_INSTRUCTIONS = "Usage: ruby main.rb -i <file>"
 
   def initialize(args)
@@ -21,4 +21,4 @@ class SalesTaxCalculator
   end
 end
 
-SalesTaxCalculator.new(ARGV).run
+CLI.new(ARGV).run
