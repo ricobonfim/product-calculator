@@ -54,9 +54,22 @@ bundle exec rspec
 └── Gemfile
 ```
 
+## Design
+
+### Single Responsibility
+Each class has one job:
+- `Item` - plain data object, no logic
+- `ItemParser` - converts raw input lines into `Item` instances
+- `TaxCalculator` - owns all tax rules, exemption logic and rounding
+- `Receipt` - orchestrates display of a parsed basket
+- `CLI` - handles argument parsing and wires dependencies together
+
+### Composition over inheritance
+`Receipt` is assembled via dependency injection with `ItemParser` and `TaxCalculator`. This allows tax rules to be swapped for different jurisdictions by providing a new calculator, or support for a different input format by providing a new parser, without modifying `Receipt` itself.
+
 ## Assumptions
 
 - **Input format**: Each line must match the pattern `/^(\d+) (imported +)?(.+?) at (\d+\.\d{2})$/`. Lines that do not match are silently ignored (e.g. blank lines).
 - **Exempt keywords**: A product is exempt from basic sales tax if any individual word in its name exactly matches one of: `book`, `books`, `chocolate`, `chocolates`, `pill`, `pills`. Products whose names merely contain these strings as substrings (e.g. `pillow`) are **not** exempt.
-- **Multiple iterations**: `Receipt` iterates over the item list more than once (once to print lines, once each for sales taxes and total). This is intentional — the clarity of separate, named methods is preferred over a single optimised pass unless performance becomes a concern.
+- **Multiple iterations**: `Receipt` iterates over the item list more than once (once to print lines, once each for sales taxes and total). This is intentional because the clarity of separate, named methods is preferred over a single optimised pass unless performance becomes a concern.
 
