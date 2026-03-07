@@ -1,5 +1,6 @@
 require_relative 'lib/item_parser'
 require_relative 'lib/receipt'
+require_relative 'lib/tax_calculator'
 
 class CLI
   USAGE_INSTRUCTIONS = "Usage: ruby main.rb -i <file>"
@@ -17,7 +18,7 @@ class CLI
 
   def run
     lines = File.readlines(@file_path)
-    Receipt.new(lines, ItemParser.new).display
+    Receipt.new(lines, ItemParser.new, TaxCalculator.new).display
   end
 end
 

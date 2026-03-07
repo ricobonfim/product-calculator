@@ -3,8 +3,9 @@ require_relative 'item'
 class Receipt
   attr_reader :items
 
-  def initialize(lines, item_parser)
+  def initialize(lines, item_parser, tax_calculator)
     @items = item_parser.parse_all(lines).map { |attrs| Item.new(*attrs) }
+    @tax_calculator = tax_calculator
 
     if $verbose
       @items.each do |item|
@@ -18,16 +19,21 @@ class Receipt
   end
 
   def display
-    total = 0
-    total_tax = 0
-
     @items.each do |item|
-      total += item.total_price
-      total_tax += item.tax
-      puts "#{item.quantity} #{item.imported ? 'imported ' : ''}#{item.product_name}: #{'%.2f' % item.total_price}"
+      puts "#{item.quantity} #{item.imported ? 'imported ' : ''}#{item.product_name}: #{'%.2f' % @tax_calculator.total_for(item)}"
     end
 
-    puts "Sales Taxes: #{'%.2f' % total_tax}"
+    puts "Sales Taxes: #{'%.2f' % sales_taxes}"
     puts "Total: #{'%.2f' % total}"
+  end
+
+  private
+
+  def sales_taxes
+    @items.sum { |item| @tax_calculator.tax_for(item) }.round(2)
+  end
+
+  def total
+    @items.sum { |item| @tax_calculator.total_for(item) }.round(2)
   end
 end
